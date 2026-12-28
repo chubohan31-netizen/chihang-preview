@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="noindex, nofollow">
+  <title>郑州驰航精密制造｜精密零件加工与来图定制</title>
+  <meta name="description" content="了解郑州驰航精密制造的车削、铣削和零件检验，按图纸整理精密轴套、辊件和定位销等零件的询价需求。">
+  <link rel="icon" href="./assets/ch.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/main.css">
+  <script defer src="./assets/drawings.js"></script>
+  <script defer src="./assets/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5M12 16V3m-5 5 5-5 5 5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9.5" r="1.8"/><path d="m2.5 17 5.3-4 4 3 5-6 5 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="logo" viewBox="0 0 84 51"><path fill="#fa3036" d="M21 2h35l-7 10H25l-9 13.5 5 8.5h14l-7 10H15L3 25.5Z"/>
+      <path fill="currentColor" d="M46 16h11l-5 8h8L74 2h10L54 48H43l9-14h-8l-9 14H24Z"/>
+    </symbol>
+  </svg>
+  <header id="header">
+    <div class="wrap nav-shell">
+      <a href="#home" class="brand" aria-label="驰航精密 Chihang Precision">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+        <span><b data-en="CHIHANG">驰航精密</b><small data-en="PRECISION">CHIHANG PRECISION</small></span>
+      </a>
+      <nav id="menu" aria-label="导航" data-label="Main navigation">
+        <a href="#home" aria-current="location" data-en="Home">首页</a>
+        <a href="#capabilities" data-en="Capabilities">加工能力</a>
+        <a href="#parts" data-en="Parts">零件展示</a>
+        <a href="#about" data-en="About Us">关于驰航</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
+      </nav>
+      <div class="nav-end">
+        <div class="languages"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg>
+          <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button><span>/</span><button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="primary nav-quote" data-rfq><span data-en="Get a Quote">来图询价</span></button>
+        <button type="button" id="hamburger" aria-label="导航菜单" data-label="Navigation menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap stage">
+        <div class="intro-part" aria-live="polite">
+          <p class="maker" data-en="Chihang Precision, Zhengzhou">郑州驰航精密制造</p>
+          <h1 id="part-name">精密轴套</h1>
+          <p id="part-description"></p>
+          <div class="actions">
+            <button class="primary" id="ask-part" type="button" data-rfq="0" data-en="Request a Quote">来图询价</button>
+            <a href="#capabilities" class="more" data-en="Explore Capabilities">了解加工能力</a>
+          </div>
+        </div>
+        <figure id="sketch">
+          <svg id="drawing" role="img" viewBox="0 0 800 630" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+          <figcaption data-en="Illustration" class="illustration">结构示意图</figcaption>
+        </figure>
+        <div class="picker" role="group" aria-label="选择零件" data-label="Select a part">
+          <button aria-pressed="true" data-en="Bushings">精密轴套</button>
+          <button aria-pressed="false" data-en="Rollers">热辊与槽辊</button>
+          <button aria-pressed="false" data-en="Pins">定位销</button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block process" id="capabilities">
+      <div class="process-head"><h2 data-en="Machining Capabilities">加工能力</h2>
+        <p data-en="How turning, milling and inspection apply to your drawing.">从车削、铣削到尺寸检验，了解不同工序对图纸的要求。</p>
+        </div>
+      <div class="service-list" id="services"></div>
+    </section>
+    <section class="tint" id="parts">
+      <div class="wrap block">
+        <div class="section-title"><h2 data-en="Part Gallery">零件展示</h2></div>
+        <p class="intro" data-en="Explore typical drawing requirements for each part. These examples are for quotation planning.">按零件类型查看图纸标注与询价要求。</p>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+    <section class="wrap block split" id="about">
+      <div class="photo workshop"><svg class="ic" aria-hidden="true"><use href="#photo"/></svg><span data-en="Workshop photo reserved">车间实拍预留位</span></div>
+      <div>
+        <div class="section-title"><h2 data-en="About Chihang">关于驰航</h2></div>
+        <h3 data-en="Chihang Precision · Zhengzhou, China">郑州驰航精密制造</h3>
+        <p data-en="Based in Zhengzhou, Henan, Chihang focuses on made-to-print mechanical parts. For a bushing or a pin, the first things we look at are how the part fits, which surfaces matter and how the dimensions will be checked.">驰航精密位于河南郑州，专注于机械零件的来图加工。拿到一张轴套或定位销图纸，我们先看零件装在哪里、和什么配合，再确认关键尺寸和检验方法。</p>
+        <p data-en="When you request a prototype or a production batch, include the drawing revision, material, quantity and target date. Feasibility and lead time depend on the drawing review.">无论是打样还是批量询价，请注明图纸版本、材料、数量和期望交期。具体工艺和交付安排按图纸评估。</p>
+        <button class="primary" data-rfq><span data-en="Request a Quote">来图询价</span></button>
+      </div>
+    </section>
+    <section id="faq" class="wrap block">
+      <div class="section-title"><h2 data-en="Frequently asked questions">常见问题</h2></div>
+      <div id="questions"></div>
+    </section>
+    <section class="cta"><div class="wrap">
+      <div><h2 data-en="Have a part in mind?">有零件需要加工？</h2><p data-en="Create a request with the material, quantity and drawing requirements.">把材料、数量和图纸要求整理成一份询价单。</p></div>
+      <button type="button" class="primary" data-rfq><span data-en="Request a Quote">来图询价</span></button>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><span data-en="© Chihang Precision · Zhengzhou, China">© 郑州驰航精密制造</span><span data-en="Website preview · Illustrations only">网站预览版 · 零件图仅作示意</span><a href="#home" data-en="Back to top">返回顶部</a></div></footer>
+  <dialog id="inquiry" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title" data-en="Request a Quote">来图询价</h2>
+      <div class="languages"><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><span>/</span><button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button></div>
+      <button type="button" id="dismiss" aria-label="关闭询价单" data-label="Close inquiry"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <p class="notice" data-en="Preview only. Your draft stays on this device. No files or messages will be sent.">预览版仅在本机整理询价单，不上传文件，也不发送给厂家。</p>
+      <form id="rfq">
+        <div class="fields">
+          <label><span data-en="Part name *">零件名称 *</span><input id="item" name="partName" required maxlength="80" placeholder="如精密轴套" data-ph="e.g. Precision bushing"></label>
+          <label><span data-en="Quantity *">需求数量（件）*</span><input id="quantity" type="number" min="1" max="99999999" required inputmode="numeric" placeholder="如 100" data-ph="e.g. 100"></label>
+          <label><span data-en="Material">材料牌号</span><input id="material" maxlength="80" placeholder="如 45 号钢" data-ph="e.g. C45 steel"></label>
+          <label><span data-en="Target delivery">期望交期</span><input id="delivery" maxlength="60" placeholder="如 3 周内" data-ph="e.g. In 3 weeks"></label>
+        </div>
+        <label class="wide"><span data-en="Technical requirements">技术要求</span><textarea id="notes" rows="3" maxlength="1200" placeholder="关键尺寸、公差、表面处理或其他要求" data-ph="Dimensions, tolerances, finishes or other notes"></textarea></label>
+        <label class="attachment"><svg class="ic" aria-hidden="true"><use href="#upload"/></svg><span data-en="Select drawings · File names only">选择图纸 · 仅记录文件名</span><input id="files" type="file" multiple accept=".pdf,.step,.stp,.dwg,.dxf,.png,.jpg,.jpeg"></label>
+        <div id="filenames"></div>
+        <button type="submit" class="primary full" data-en="Create Inquiry Draft">生成询价单</button>
+      </form>
+      <div id="result" hidden>
+        <label><span data-en="Inquiry draft">询价单内容</span><textarea id="draft" rows="9" readonly></textarea></label>
+        <p data-en="Copy this text into a message or email and attach the original drawings separately.">复制后可粘贴到微信或邮件中，图纸原件请另行附上。</p>
+        <div class="result-controls"><button class="secondary" id="edit" data-en="Edit">返回修改</button><button class="primary" id="copy" data-en="Copy Inquiry">复制询价单</button></div>
+        <div id="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+
