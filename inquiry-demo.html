@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>驰航精密 · 询价与复核演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#18181b;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:white;border-bottom:1px solid #e5e5e8}
+header div,main{width:min(100% - 38px,548px);margin:auto}
+header div,.pair,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}header div{min-height:64px}
+header b{font-size:18px}b i{display:inline-block;width:7px;background:#c91f29;transform:skew(-17deg);height:18px;margin-right:10px;vertical-align:-2px}
+button,input,select{font:inherit;border:none;color:inherit}
+button{min-height:46px;background:none;cursor:pointer;font-weight:500;padding:0 6px}
+main{padding:26px 0 54px}nav{gap:0;margin:17px 0 28px}nav span{flex:1;border-top:3px solid #d4d4da;padding-top:7px;color:#63636a;font-size:14px}nav span.on{color:#19191c;border-color:#bd1923;font-weight:700}nav span+span{margin-left:5px}
+small,.quiet{color:#55565d;font-size:14px}
+h1{font-size:29px;letter-spacing:-.035em;line-height:1.25;margin:0 0 20px}h2{font-size:19px;margin:4px 0 16px}p{margin:10px 0}article{border-radius:21px;padding:24px;background:#fff}
+label{display:block;font-weight:500;margin-top:16px}input,select{display:block;width:100%;padding:12px;margin-top:6px;background:#f5f5f7;border-radius:11px}
+.action{display:block;background:#bc1a24;color:white;border-radius:25px;width:100%;min-height:50px;margin-top:24px;font-weight:600}
+.pair{padding:10px 0;border-bottom:1px solid #ececef}.pair span{color:#54545c}.pair strong{text-align:right}
+.note{margin:16px 0;background:#f2f5f8;border-radius:14px;padding:15px}
+.chat{background:#eff8f2;padding:15px 17px;margin-bottom:14px;color:#175838;border-radius:12px}
+.price{font-weight:650;font-size:32px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
+.agree{display:flex;gap:10px;font-weight:400;align-items:flex-start}.agree input{accent-color:#c22;width:21px;height:21px;margin-top:3px}
+#reset{display:block;margin:14px auto;color:#4c5057}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2764b5;outline-offset:3px}
+@media(max-width:370px){article{padding:17px}nav span{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><b><i></i><span id="brand"></span></b><button id="language">English</button></div></header>
+<main><small id="alert"></small><nav></nav><article aria-live="polite"></article><button id="reset"></button></main>
+<script>
+let en=location.search.includes('lang=en'),step=0,repeat=true,quantity=100,price='',checked=false;
+const $=s=>document.querySelector(s),t=(a,b)=>en?b:a,money=n=>'¥'+(n/100).toFixed(2);
+function draw(){
+  document.documentElement.lang=t('zh-CN','en');
+  document.title=t('驰航精密 · 询价与复核演示','Chihang Precision · Quote Demo');
+  $('#language').textContent=t('English','中文');$('#brand').textContent=t('驰航精密','Chihang Precision');
+  $('#alert').textContent=t('仅供演示 · 价格虚构，不发微信，不接单。','Simulation only. Fictional prices. No data or messages are sent.');
+  $('nav').innerHTML=t(['客户询价','微信提醒','复核报价','客户查看'],['Inquiry','WeChat','Review','Quote']).map((v,i)=>'<span class="'+(i<=step?'on':'')+'">'+v+'</span>').join('');
+  $('#reset').textContent=t('重新演示','Start Over');
+  const part=t('示例轴套','Sample bushing'),code=repeat?'DEMO-01-A':'NEW-02-B',qty=quantity+t(' 件',' pcs'),unit=Math.ceil((1350*quantity+22500)*100/quantity/80);
+  const pair=(name,value)=>'<div class="pair"><span>'+name+'</span><strong>'+value+'</strong></div>';
+  const summary=pair(t('零件','Part'),part)+pair(t('图号和版本','Drawing'),code)+pair(t('数量','Quantity'),qty);
+  const button=label=>'<button class="action">'+label+'</button>';
+  let out='';
+  if(step===0){
+    out='<h1>'+t('客户提交加工需求','Request a Quote')+'</h1>'+pair(t('零件','Part'),part)+pair(t('材料','Material'),'45#')+
+    '<form><label>'+t('订单类型','Order type')+'<select id="type"><option value="same">'+t('老图返单 · 有核价规则','Repeat part · Matching rule')+'</option><option value="new">'+t('全新图纸 · 需要人工评估','New drawing · Manual review')+'</option></select></label><label>'+t('数量（10 至 500 件）','Quantity (10–500 pcs)')+'<input id="qty" type="number" inputmode="numeric" min="10" max="500" required></label>'+button(t('模拟提交需求','Simulate Submission'))+'</form>';
+  }else if(step===1){
+    out='<h1>'+t('负责人收到微信提醒','WeChat Alert')+'</h1><div class="chat"><b>'+t('驰航精密 · 新询价待复核','Chihang Precision · New inquiry')+'</b><p>'+t('询价单 CH-DEMO 已登记，请登录后核对图纸和报价。','CH-DEMO received. Sign in to review the drawing and price.')+'</p></div><p class="quiet">'+t('这是模拟通知。客户目前只能看到“待复核”，看不到成本或建议价。','This simulates a notification. The customer sees only the pending status.')+'</p>'+button(t('模拟登录，打开复核单','Simulate Sign-In and Review'));
+  }else if(step===2){
+    out='<h1>'+t('负责人复核','Review the Quote')+'</h1>'+summary+'<div class="note">'+(repeat?'<small>'+t('内部建议单价 · 仅为示例','Internal draft · Fictional')+'</small><div class="price">'+money(unit)+'</div><p class="quiet">'+t('已匹配示例图号、材料和数量。请核对图纸及工时。','Drawing, material and quantity match a sample rule. Check the drawing and labor time.')+'</p>':'<b>'+t('未匹配规则，暂不出价。','No matching rule.')+'</b><p>'+t('请核对图纸、公差、材料及加工工时，再输入核定单价。','Check the drawing, tolerances, material and machining time before entering a price.')+'</p>')+'</div><form><label>'+t('核定单价（元 / 件）','Approved price (CNY per piece)')+'<input id="price" type="number" inputmode="decimal" min="0.01" step="0.01" max="999999.99" required></label><p id="total"></p><label class="agree"><input type="checkbox" id="ok" required>'+t('已核对图纸、交期、税费及运费','Drawing, lead time, tax and delivery checked (demo)')+'</label>'+button(t('模拟发布，查看客户报价','Approve and View Customer Quote'))+'</form>';
+  }else{
+    out='<h1>'+t('客户查看已复核报价','Reviewed Quote')+'</h1>'+summary+pair(t('单价','Unit price'),money(Math.round(Number(price)*100)))+'<p class="quiet">'+t('报价合计 · 演示金额','Total · Demo only')+'</p><div class="price">'+money(Math.round(Number(price)*100)*quantity)+'</div><p>'+t('客户通过专属链接查看。内部费用和利润率不会显示。','Only the approved quote appears on the private link. Internal costs and margins are hidden.')+'</p>'+button(t('再试一张新图纸','Try a New Drawing'));
+  }
+  $('article').innerHTML=out;
+  if(step===0){
+    $('#type').value=repeat?'same':'new';$('#type').onchange=e=>{repeat=e.target.value==='same';price='';checked=false};
+    $('#qty').value=quantity;$('#qty').oninput=e=>{quantity=Number(e.target.value);price='';checked=false};
+  }
+  if(step===2){
+    if(!price&&repeat)price=(unit/100).toFixed(2);
+    $('#price').value=price;$('#ok').checked=checked;$('#ok').onchange=e=>checked=e.target.checked;
+    const update=()=>{$('#total').textContent=t('核定总价 ','Approved total ')+($('#price').validity.valid?money(Math.round(Number(price)*100)*quantity):'—')};
+    $('#price').oninput=e=>{price=e.target.value;checked=false;$('#ok').checked=false;update()};update();
+  }
+  const next=e=>{e.preventDefault();if(step===3){repeat=false;checked=false;price=''}step=(step+1)%4;draw();window.scrollTo(0,0)};
+  if($('form'))$('form').onsubmit=next;else $('.action').onclick=next;
+}
+$('#reset').onclick=()=>{step=0;quantity=100;repeat=true;price='';checked=false;draw();window.scrollTo(0,0)};
+$('#language').onclick=()=>{en=!en;draw()};
+draw();
+</script>
+</body></html>
